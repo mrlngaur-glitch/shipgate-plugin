@@ -1,0 +1,16 @@
+{
+  "name": "shipgate",
+  "displayName": "ShipGate",
+  "version": "0.1.0",
+  "description": "How to work under ShipGate, a completion gate for AI coding agents. The gate itself is installed separately.",
+  "author": {
+    "name": "Laxmi Narayan"
+  },
+  "homepage": "https://github.com/mrlngaur-glitch/shipgate",
+  "repository": "https://github.com/mrlngaur-glitch/shipgate-plugin",
+  "license": "Apache-2.0",
+  "keywords": ["verification", "testing", "ai-agents", "completion-gate"],
+  "icon": "./icon.png",
+  "supportUrl": "https://github.com/mrlngaur-glitch/shipgate/issues",
+  "privacyPolicyUrl": "https://github.com/mrlngaur-glitch/shipgate-plugin/blob/main/shipgate-plugin/PRIVACY.md"
+}
