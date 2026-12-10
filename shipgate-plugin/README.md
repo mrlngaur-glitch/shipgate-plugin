@@ -40,6 +40,26 @@ tool calls and check your done-conditions when the agent finishes.
 The `init` commands above were run on Windows 11 and on Ubuntu (under WSL) on 2026-12-10,
 with ShipGate `v0.1.3`. They have not been run on macOS.
 
+## Examples
+
+Once ShipGate is set up in a project, you can ask Claude these after it has done some work
+in the session. ShipGate records its results when Claude finishes a reply, so in the very
+first message of a session there is nothing to read yet.
+
+1. "Is the task in this project done? Check before you answer."
+   Claude runs ShipGate's `status` and `report` commands and says which checks are
+   verified and which are not.
+2. "What did ShipGate record for this session?"
+   Claude runs ShipGate's `status` and `report` commands and reports each result as
+   recorded, including any that are `unverified`.
+3. "The gate is failing. What is wrong, and what should we do?"
+   Claude names the failing condition from ShipGate's recorded result, explains why it
+   failed, and offers options for you to choose from; it changes nothing unless you pick
+   one.
+
+No account is needed: ShipGate is free, runs on your own computer and has no sign-up. To
+try it, follow the install steps above in any small Python project that has tests.
+
 ## Versions
 
 | Plugin | ShipGate release it goes with |
@@ -55,4 +75,6 @@ Read ShipGate's
 
 - Questions and bugs: [GitHub Issues](https://github.com/mrlngaur-glitch/shipgate/issues).
 - Privacy: [PRIVACY.md](PRIVACY.md).
+- Security problems: report them privately, as
+  [SECURITY.md](https://github.com/mrlngaur-glitch/shipgate/blob/main/SECURITY.md) describes.
 - License: Apache-2.0, in [LICENSE](LICENSE).

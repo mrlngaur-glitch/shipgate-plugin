@@ -12,7 +12,8 @@ nothing.
 ## Before you report work as done
 
 - Read the verdicts ShipGate recorded, with its `status` or `report` command. The
-  project's `CLAUDE.md` gives the exact invocation, written by `shipgate init`.
+  project's `CLAUDE.md`, written by `shipgate init`, shows how ShipGate is run there: use
+  the same Python path and `-m shipgate.cli`, followed by `status` or `report`.
 - `status` shows the last recorded evaluation. It does not re-run the checks, so say when
   the result is older than your last change.
 - Report each result as it is. Only `verified` is a pass, and `disk-verified` (the file
@@ -36,4 +37,4 @@ nothing.
   project's `CLAUDE.md` describes. The count is self-declared: ShipGate cannot see an
   undeclared change.
 - If ShipGate is not installed or its hooks are not wired, say so. Do not install it or
-  edit hook settings unless the user asks. The plugin's README has the install steps.
+  edit hook settings unless the user asks. The plugin's README links to the install steps.
