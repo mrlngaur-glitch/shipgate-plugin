@@ -10,7 +10,7 @@
   "repository": "https://github.com/mrlngaur-glitch/shipgate-plugin",
   "license": "Apache-2.0",
   "keywords": ["verification", "testing", "ai-agents", "completion-gate"],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "supportUrl": "https://github.com/mrlngaur-glitch/shipgate/issues",
   "privacyPolicyUrl": "https://github.com/mrlngaur-glitch/shipgate-plugin/blob/main/shipgate-plugin/PRIVACY.md"
 }

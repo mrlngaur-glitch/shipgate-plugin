@@ -10,10 +10,7 @@ no server and no telemetry.
 
 ## The plugin
 
-The plugin adds a fixed reminder at the start of a session and one set of instructions
-(a skill). It collects, stores and sends nothing. Like any text in a session, the reminder
-and the skill become part of your conversation with Claude, which Anthropic handles under
-its own terms and privacy policy.
+The plugin adds one set of instructions (a skill). It collects, stores and sends nothing. Like any text in a session, the skill becomes part of your conversation with Claude, which Anthropic handles under its own terms and privacy policy.
 
 ## The ShipGate tool, if you install it
 

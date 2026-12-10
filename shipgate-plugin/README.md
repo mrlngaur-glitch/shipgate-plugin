@@ -4,44 +4,24 @@ ShipGate is a completion gate for AI coding agents: the agent does not get to gr
 homework. **This plugin is not the gate.** It tells Claude how to work in a project that uses
 ShipGate. The gate is a separate command-line tool that you install yourself.
 
-## Everything the plugin runs
+## What is in the plugin
 
-- **One `SessionStart` hook.** It runs `echo` with a fixed sentence, which Claude reads as
-  context when a session starts, resumes, is cleared or is compacted. The command is in
-  `hooks/hooks.json`.
 - **One skill, `shipgate`.** Plain instructions in `skills/shipgate/SKILL.md`.
 
-The plugin checks, blocks and records nothing. It runs no ShipGate code, installs nothing,
-makes no network call and reads or writes no file.
+That is all: the plugin runs nothing. It has no script or server. It checks, blocks and
+records nothing, runs no ShipGate code, installs nothing, makes no network call and reads
+or writes no file.
 
 ## Install ShipGate
 
-You need Python 3.12 and git. These steps install the release tag `v0.1.3` with
-hash-checked dependencies. ShipGate's authors publish nothing to PyPI, so do not run
-`pip install shipgate`.
+You install ShipGate yourself, with Python 3.12 and git. Follow the
+[install steps in the ShipGate README at release v0.1.3](https://github.com/mrlngaur-glitch/shipgate/blob/v0.1.3/README.md#quickstart).
+Those steps clone the `main` branch: for exactly the release this plugin goes with, check
+out the tag `v0.1.3` before you install. ShipGate's authors publish nothing to PyPI, so any
+package of that name there is not from this project.
 
-Windows (PowerShell):
-
-```powershell
-git clone --branch v0.1.3 https://github.com/mrlngaur-glitch/shipgate.git
-cd shipgate
-py -3.12 -m venv .venv
-.venv\Scripts\python.exe -m pip install --require-hashes -r requirements.lock
-.venv\Scripts\python.exe -m pip install -e . --no-deps
-```
-
-Linux or macOS:
-
-```bash
-git clone --branch v0.1.3 https://github.com/mrlngaur-glitch/shipgate.git
-cd shipgate
-python3.12 -m venv .venv
-.venv/bin/python -m pip install --require-hashes -r requirements.lock
-.venv/bin/python -m pip install -e . --no-deps
-```
-
-Then, inside your own project folder, run `init` with the path to the Python you just set
-up. Replace the summary with your own. In the test command, name your project's own Python
+Then, inside your own project folder, run `init` with the path to the Python you set up in
+those steps. Replace the summary with your own. In the test command, name your project's own Python
 (these examples assume a `.venv` with pytest inside your project): a bare `pytest` makes
 ShipGate run your tests with its own Python instead.
 
@@ -57,27 +37,12 @@ ShipGate run your tests with its own Python instead.
 overwrite what you already have. From the next agent session, ShipGate's own hooks record
 tool calls and check your done-conditions when the agent finishes.
 
-These steps were run on Windows 11 and on Ubuntu (under WSL) on 2026-12-10. They have not
-been run on macOS.
-
-### Or install the release wheel
-
-Release `v0.1.3` carries a wheel with a build attestation. With the GitHub CLI (`gh`),
-download it, check it, and install it only if the check succeeds:
-
-```powershell
-gh release download v0.1.3 -R mrlngaur-glitch/shipgate -p "*.whl"
-gh attestation verify shipgate-0.1.3-py3-none-any.whl -R mrlngaur-glitch/shipgate
-py -3.12 -m venv .venv
-.venv\Scripts\python.exe -m pip install .\shipgate-0.1.3-py3-none-any.whl
-```
-
-This route does not use the hashed lock file: pip picks the dependency versions within the
-ranges the package allows. It was run on Windows only, on 2026-12-10.
+The `init` commands above were run on Windows 11 and on Ubuntu (under WSL) on 2026-12-10,
+with ShipGate `v0.1.3`. They have not been run on macOS.
 
 ## Versions
 
-| Plugin | ShipGate it installs |
+| Plugin | ShipGate release it goes with |
 |---|---|
 | 0.1.0 | v0.1.3 |
 
